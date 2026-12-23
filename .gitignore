@@ -1,0 +1,7 @@
+node_modules/
+dist/
+verification/
+portable-bundle/
+portfolio-preview.html
+.env.local
+.env.*.local
