@@ -1,4 +1,4 @@
-export const sectionIds = ['identity', 'about', 'product', 'development', 'skills', 'projects', 'background', 'contact']
+export const sectionIds = ['identity', 'about', 'development', 'skills', 'projects', 'background', 'contact']
 
 export function prepareBoot(onProgress, onReady) {
   let cancelled = false

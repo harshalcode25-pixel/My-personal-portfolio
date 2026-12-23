@@ -33,8 +33,6 @@ try {
   await page.getByRole('link', { name: 'View My Work' }).click()
   await page.waitForTimeout(900)
   await page.screenshot({ path: 'verification/desktop-work.png' })
-  await page.getByText('Frame the problem', { exact: true }).click()
-  if (!await page.getByText('Describe the need clearly', { exact: false }).isVisible()) throw new Error('Product accordion did not expand')
   for (const project of projects) {
     await page.goto('http://127.0.0.1:4176' + projectPath(project), { waitUntil: 'networkidle' })
     await page.getByRole('heading', { level: 1, name: project.title }).waitFor()
@@ -50,7 +48,7 @@ try {
     if (await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('Horizontal overflow at ' + width)
     if (width === 390) await mobile.screenshot({ path: 'verification/mobile-hero.png' })
     await mobile.getByRole('button', { name: 'Open menu' }).click()
-    await mobile.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Product' }).click()
+    await mobile.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Development' }).click()
     if (await mobile.getByRole('button', { name: 'Close menu' }).isVisible()) throw new Error('Menu did not close')
     await mobile.close()
   }

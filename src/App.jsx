@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { productLens, profile, projectHref, projectPath, projects, skills } from './data/data'
+import { profile, projectHref, projectPath, projects, skills } from './data/data'
 import { Arrow } from './components/icons'
 import { BootScreen, HeaderIsland } from './components/islands'
 import { homeLink } from './utils/links'
@@ -47,33 +47,11 @@ function About() {
       </div>
       <figure className="archive-figure">
         <div className="archive-stage">
-          <div className="archive-main"><img src="/images/portrait-800.webp" srcSet="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w" sizes="(max-width: 760px) 65vw, 30vw" width="800" height="1067" alt="Harshal Harad in a white shirt" loading="lazy" /></div>
-          <div className="archive-inset"><img src="/images/archive-700.webp" srcSet="/images/archive-360.webp 360w, /images/archive-700.webp 700w" sizes="(max-width: 760px) 35vw, 17vw" width="700" height="933" alt="Harshal Harad seated, wearing a burgundy shirt" loading="lazy" /></div>
+          <div className="archive-main"><img src="/images/archive-360.png" srcSet="/images/archive-360.png 360w, /images/archive-360.png 700w" sizes="(max-width: 760px) 65vw, 30vw" width="700" height="933" alt="Harshal Harad seated, wearing a burgundy shirt" loading="lazy" /></div>
+          <div className="archive-inset"><img src="/images/portrait-800.webp" srcSet="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w" sizes="(max-width: 760px) 35vw, 17vw" width="800" height="1067" alt="Harshal Harad in a white shirt" loading="lazy" /></div>
         </div>
         <figcaption><span>Personal archive</span><span>02 / 02</span></figcaption>
       </figure>
-    </div>
-  </section>
-}
-
-function Product() {
-  return <section id="product" className="product-section">
-    <div className="shell product-grid" data-reveal>
-      <div>
-        <Eyebrow number="03">Product management</Eyebrow>
-        <h2>A developing <em>product lens.</em></h2>
-        <p className="section-intro">I’m exploring how user needs, clear priorities and technical feasibility come together. These are the questions I’m learning to ask as I build.</p>
-      </div>
-      <div className="lens-list">
-        {productLens.map((step, i) => <details className="lens-item" name="product-lens" open={i === 0} key={step.title}>
-          <summary>
-            <span className="lens-number">{String(i + 1).padStart(2, '0')}</span>
-            <span>{step.title}</span>
-            <span className="lens-toggle" aria-hidden="true" />
-          </summary>
-          <div><p>{step.description}</p></div>
-        </details>)}
-      </div>
     </div>
   </section>
 }
@@ -89,7 +67,7 @@ function Development() {
     <section id="development" className="development-section dark-section">
       <div className="shell development-grid" data-reveal>
         <div>
-          <Eyebrow number="04" dark>Full-stack development</Eyebrow>
+          <Eyebrow number="03" dark>Full-stack development</Eyebrow>
           <h2>From interface <em>to data.</em></h2>
           <p className="section-intro">My development focus is the MERN stack. I’m strengthening the fundamentals of interfaces, APIs, state management and document-based data.</p>
           <a className="inline-link" href="#skills">Explore the toolkit <Arrow direction="down" /></a>
@@ -105,7 +83,7 @@ function Development() {
     </section>
     <section id="skills" className="skills-section paper-section">
       <div className="shell" data-reveal>
-        <Eyebrow number="05">Skills & technology</Eyebrow>
+        <Eyebrow number="04">Skills & technology</Eyebrow>
         <div className="section-heading"><h2>Technical <em>toolkit.</em></h2><p>Technologies I’ve been learning and using through practical projects.</p></div>
         <div className="skills-grid">
           {skills.map((group) => <div className="skill-group" key={group.label}>
@@ -132,7 +110,7 @@ function Projects() {
   return <section id="projects" className="projects-section dark-section">
     <div className="shell">
       <div data-reveal>
-        <Eyebrow number="06" dark>Projects</Eyebrow>
+        <Eyebrow number="05" dark>Projects</Eyebrow>
         <div className="section-heading"><h2>Selected <em>work.</em></h2><p>Practical builds that explore the connection between an idea and a working interface.</p></div>
       </div>
       <article className="featured-project" data-reveal>
@@ -145,7 +123,7 @@ function Projects() {
           <a className="case-link" href={projectHref(featured)}>Read case study <Arrow direction="right" /></a>
         </div>
       </article>
-      <div className="project-grid">
+      {projects.length > 1 && <div className="project-grid">
         {projects.slice(1).map((project) => <article className="project-card" key={project.slug} data-reveal>
           <PreviewImage project={project} />
           <div className="project-card-copy">
@@ -155,7 +133,7 @@ function Projects() {
             <a className="case-link" href={projectHref(project)}>Read case study <Arrow direction="right" /></a>
           </div>
         </article>)}
-      </div>
+      </div>}
     </div>
   </section>
 }
@@ -168,7 +146,7 @@ function Background() {
   ].filter(([, items]) => items.length)
   return <section id="background" className="background-section paper-section">
     <div className="shell background-grid" data-reveal>
-      <div><Eyebrow number="07">Background</Eyebrow><h2>Education & <em>direction.</em></h2></div>
+      <div><Eyebrow number="06">Background</Eyebrow><h2>Education & <em>direction.</em></h2></div>
       <div className="background-detail">
         <span className="detail-label">Education / {profile.education.status}</span>
         <h3>{profile.education.degree}</h3>
@@ -187,7 +165,7 @@ function Background() {
 function Contact() {
   return <section id="contact" className="contact-section dark-section">
     <div className="shell" data-reveal>
-      <Eyebrow number="08" dark>Contact</Eyebrow>
+      <Eyebrow number="07" dark>Contact</Eyebrow>
       <h2>Let’s <em>connect.</em></h2>
       <p>I’m open to development opportunities, product conversations and collaboration.</p>
       <div className="contact-links flex flex-wrap gap-3">
@@ -199,7 +177,23 @@ function Contact() {
 }
 
 function Home() {
-  return <><Hero /><About /><Product /><Development /><Projects /><Background /><Contact /></>
+  return <><Hero /><About /><Development /><Projects /><Background /><Contact /></>
+}
+
+function ProjectGallery({ project }) {
+  const items = project.gallery?.length ? project.gallery : project.image ? [{ src: project.image, alt: project.imageAlt }] : []
+  if (items.length <= 1) return <PreviewImage project={project} eager />
+  return <div className="case-gallery">
+    <div className="project-image project-image-wide">
+      <img src={items[0].src} alt={items[0].alt} width="1100" height="580" loading="eager" />
+    </div>
+    <div className="case-gallery-grid">
+      {items.slice(1).map((item) => <figure className="project-image case-gallery-item" key={item.src}>
+        <img src={item.src} alt={item.alt} width="900" height="580" loading="lazy" />
+        {item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>)}
+    </div>
+  </div>
 }
 
 function CaseStudy({ project }) {
@@ -212,7 +206,7 @@ function CaseStudy({ project }) {
         <h1>{project.title}</h1>
         <p className="case-summary">{project.summary}</p>
         <div className="project-tags">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
-        <PreviewImage project={project} eager />
+        <ProjectGallery project={project} />
       </div>
     </section>
     <section className="case-body paper-section">
@@ -220,7 +214,6 @@ function CaseStudy({ project }) {
         <div><Eyebrow number="01">Case study</Eyebrow><h2>Project <em>details.</em></h2></div>
         <div className="case-detail-list">
           <div><h3>The problem</h3><p>{project.problem}</p></div>
-          <div><h3>My contribution</h3><p>{project.contribution}</p></div>
           <div><h3>Features</h3><ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
           <div><h3>Technology</h3><p>{project.technologies.join(' · ')}</p></div>
           <div className="case-external">
@@ -231,10 +224,10 @@ function CaseStudy({ project }) {
         </div>
       </div>
     </section>
-    <section className="next-project"><div className="shell">
+    {projects.length > 1 && <section className="next-project"><div className="shell">
       <span className="detail-label">Next case study</span>
       <a href={projectHref(projects[index % projects.length])}>{projects[index % projects.length].title} <Arrow direction="right" /></a>
-    </div></section>
+    </div></section>}
   </article>
 }
 
